@@ -1,0 +1,59 @@
+.bottomNav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .bottomNav {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    height: calc(64px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: rgba(255, 251, 240, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--color-border, rgba(180, 83, 9, 0.15));
+    box-shadow: 0 -4px 20px rgba(120, 53, 15, 0.08);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .navItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    flex: 1;
+    height: 100%;
+    text-decoration: none;
+    color: var(--color-text-secondary, #78716c);
+    font-size: 0.7rem;
+    font-weight: 500;
+    transition: color 0.15s ease, transform 0.1s ease;
+  }
+
+  .navItem:active {
+    transform: scale(0.94);
+  }
+
+  .active {
+    color: var(--color-primary-dark, #b45309);
+    font-weight: 700;
+  }
+
+  .icon {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .label {
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+}

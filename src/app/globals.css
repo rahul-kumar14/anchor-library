@@ -273,3 +273,15 @@ select.input { cursor: pointer; }
   :root { --navbar-height: 56px; }
 }
 @media (max-width: 480px) { .book-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* ── Mobile App Polish (only affects mobile / touch devices) ── */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+  }
+}

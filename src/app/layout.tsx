@@ -1,5 +1,13 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import "./globals.css"
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
+  themeColor: "#D97706",
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://anchorlib.space"),
@@ -25,6 +33,16 @@ export const metadata: Metadata = {
   authors: [{ name: "Anchor Library Team" }],
   creator: "Anchor Library",
   publisher: "Anchor Library",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "/icon.svg",
+    apple: "/icon.svg",
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Anchor Library",
+  },
   openGraph: {
     title: "Anchor Library — Online Books & Virtual Study Rooms",
     description:
