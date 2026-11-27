@@ -789,15 +789,7 @@ export default function StudyRoomClient({ room, roomId }: { room: any; roomId: s
 
       {/* Main Grid changes dynamically if reading a book */}
       <div 
-        className={`${styles.roomGrid} ${activeBook ? styles.readingGrid : ""}`}
-        style={{ 
-          gridTemplateColumns: zenMode 
-            ? "1fr" 
-            : activeBook 
-              ? "minmax(0, 1fr) minmax(300px, 360px)"
-              : "1fr 380px", 
-          gap: activeBook ? "0.75rem" : undefined 
-        }}
+        className={`${styles.roomGrid} ${activeBook ? styles.readingGrid : ""} ${zenMode ? styles.zenGrid : ""}`}
       >
         
         {/* IF READING: Show PDF Viewer Area */}
