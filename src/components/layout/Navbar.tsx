@@ -77,7 +77,12 @@ export default function Navbar() {
       <div className={styles.inner}>
         {/* Logo */}
         <Link href="/" className={styles.logo}>
-          <span className={styles.logoIcon}>⚓</span>
+          <img
+            src="/images/anchor-logo.jpg"
+            alt="Anchor Library"
+            className={styles.logoIcon}
+            style={{ width: 30, height: 30, borderRadius: 7, objectFit: "cover" }}
+          />
           <span className={styles.logoText}>Anchor Library</span>
         </Link>
 

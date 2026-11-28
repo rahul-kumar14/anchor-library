@@ -13,15 +13,15 @@ export default function manifest(): MetadataRoute.Manifest {
     orientation: "portrait-primary",
     icons: [
       {
-        src: "/icon.svg",
-        sizes: "any",
-        type: "image/svg+xml",
+        src: "/images/anchor-logo.jpg",
+        sizes: "512x512",
+        type: "image/jpeg",
         purpose: "any",
       },
       {
-        src: "/icon.svg",
+        src: "/images/anchor-logo.jpg",
         sizes: "512x512",
-        type: "image/svg+xml",
+        type: "image/jpeg",
         purpose: "maskable",
       },
     ],

@@ -35,8 +35,8 @@ export const metadata: Metadata = {
   publisher: "Anchor Library",
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: "/icon.svg",
-    apple: "/icon.svg",
+    icon: "/images/anchor-logo.jpg",
+    apple: "/images/anchor-logo.jpg",
   },
   appleWebApp: {
     capable: true,
