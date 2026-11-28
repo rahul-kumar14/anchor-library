@@ -26,6 +26,7 @@ export default function MobileBottomNav() {
           <Link
             key={item.href}
             href={item.href}
+            prefetch={true}
             className={`${styles.navItem} ${isActive ? styles.active : ""}`}
           >
             <span className={styles.icon} aria-hidden="true">

@@ -414,17 +414,38 @@
   }
 
   .bookReaderHeader {
-    flex-direction: column;
-    align-items: flex-start !important;
-    gap: 0.65rem;
-    padding: 0.65rem 0.75rem !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.45rem !important;
+    padding: 0.5rem 0.65rem !important;
+  }
+
+  .bookReaderHeader h3 {
+    font-size: 0.95rem !important;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .bookReaderHeader > div:last-child {
     width: 100%;
+    display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    gap: 0.45rem !important;
+    gap: 0.35rem !important;
+  }
+
+  .bookNavBar {
+    padding: 0.35rem 0.5rem !important;
+    gap: 0.35rem;
+  }
+
+  .bookNavBar button {
+    padding: 4px 8px !important;
+    font-size: 0.72rem !important;
+    min-height: 30px !important;
   }
 
   .readerQuest {
@@ -432,10 +453,10 @@
   }
 
   .selectionMenu {
-    padding: 4px 6px !important;
-    gap: 4px !important;
-    max-width: calc(100vw - 24px) !important;
-    transform: scale(0.88);
-    transform-origin: center bottom;
+    padding: 3px 5px !important;
+    gap: 3px !important;
+    max-width: calc(100vw - 20px) !important;
+    transform: scale(0.74) !important;
+    transform-origin: center bottom !important;
   }
 }

@@ -1002,7 +1002,7 @@ export default function StudyRoomClient({ room, roomId }: { room: any; roomId: s
              </div>
 
              {/* Book Navigation Bar */}
-             <div style={{ padding: "0.75rem", borderTop: "1px solid var(--color-border)", display: "flex", justifyContent: "space-between", alignItems: "center", background: "var(--color-surface)" }}>
+             <div className={styles.bookNavBar} style={{ padding: "0.75rem", borderTop: "1px solid var(--color-border)", display: "flex", justifyContent: "space-between", alignItems: "center", background: "var(--color-surface)" }}>
                 <button className="btn btn-secondary btn-sm" onClick={() => changePage(-1)} disabled={!numPages || pageNumber <= 1}>← Prev Page</button>
                 <div style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--color-text-secondary)" }}>
                   <PageJump page={pageNumber} total={numPages} onChange={setPageNumber} />
