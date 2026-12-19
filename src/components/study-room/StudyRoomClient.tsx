@@ -846,6 +846,21 @@ export default function StudyRoomClient({ room, roomId }: { room: any; roomId: s
                   <button className="btn btn-ghost btn-sm" aria-label="Zoom out" onClick={() => setScale(s => Math.max(0.5, s - 0.2))}>➖</button>
                   <span style={{ fontSize: "0.8rem", color: "var(--color-text-secondary)" }}>{Math.round(scale * 100)}%</span>
                   <button className="btn btn-ghost btn-sm" aria-label="Zoom in" onClick={() => setScale(s => Math.min(3.0, s + 0.2))}>➕</button>
+                  <span
+                    title="Select any word or paragraph in the book and click ✨ Explain"
+                    style={{
+                      fontSize: "0.75rem",
+                      fontWeight: 600,
+                      color: "#B45309",
+                      background: "rgba(217, 119, 6, 0.12)",
+                      border: "1px solid rgba(217, 119, 6, 0.25)",
+                      padding: "3px 8px",
+                      borderRadius: "999px",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    ✨ Select text for AI
+                  </span>
                   <button className="btn btn-ghost btn-sm" onClick={() => setShowNotes(value => !value)}>{showNotes ? "Hide notes" : `Notes (${annotations.length})`}</button>
                   <button className="btn btn-primary btn-sm" onClick={() => setActiveBook(null)} style={{ marginLeft: "0.25rem" }}>Close Book</button>
                 </div>
