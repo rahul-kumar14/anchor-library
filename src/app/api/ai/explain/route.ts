@@ -49,8 +49,13 @@ Explain it clearly in this exact format:
     if (!res.ok) {
       const errText = await res.text()
       console.error("Gemini API error:", res.status, errText)
+      let detail = `HTTP ${res.status}`
+      try {
+        const parsed = JSON.parse(errText)
+        detail = parsed?.error?.message || detail
+      } catch {}
       return NextResponse.json(
-        { error: "AI service returned an error. Please try again." },
+        { error: `AI error: ${detail}` },
         { status: 502 }
       )
     }
