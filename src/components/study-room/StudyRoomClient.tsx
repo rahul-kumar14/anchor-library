@@ -208,6 +208,40 @@ export default function StudyRoomClient({ room, roomId }: { room: any; roomId: s
   const [selectedText, setSelectedText] = useState("")
   const [noteInput, setNoteInput] = useState("")
   const [selectionMenu, setSelectionMenu] = useState<{ top: number; left: number } | null>(null)
+  const [aiModalOpen, setAiModalOpen] = useState(false)
+  const [aiLoading, setAiLoading] = useState(false)
+  const [aiSelectedText, setAiSelectedText] = useState("")
+  const [aiResult, setAiResult] = useState("")
+  const [aiError, setAiError] = useState("")
+
+  async function handleExplainWithAi() {
+    const selected = window.getSelection()?.toString().trim() || ""
+    if (!selected) return
+    setAiSelectedText(selected)
+    setAiResult("")
+    setAiError("")
+    setAiModalOpen(true)
+    setAiLoading(true)
+    setSelectionMenu(null)
+    try {
+      const res = await fetch("/api/ai/explain", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: selected,
+          bookTitle: activeBook?.title || "",
+          author: activeBook?.authors?.name || activeBook?.author || "",
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || "Failed to explain")
+      setAiResult(data.explanation)
+    } catch (e: any) {
+      setAiError(e.message || "Could not get AI explanation.")
+    } finally {
+      setAiLoading(false)
+    }
+  }
   const [noteComposerOpen, setNoteComposerOpen] = useState(false)
   const [showNotes, setShowNotes] = useState(false)
   const [bookReadingSeconds, setBookReadingSeconds] = useState(0)
@@ -823,12 +857,54 @@ export default function StudyRoomClient({ room, roomId }: { room: any; roomId: s
                  <button type="button" onClick={() => saveHighlight("blue")} title="Blue highlight" className={styles.highlightBlue}>●</button>
                  <button type="button" onClick={() => saveHighlight("pink")} title="Pink highlight" className={styles.highlightPink}>●</button>
                  <button type="button" onClick={() => saveHighlight("green")} title="Green highlight" className={styles.highlightGreen}>●</button>
+                 <button type="button" className={styles.selectionAction} onClick={handleExplainWithAi} style={{ background: "rgba(217, 119, 6, 0.14)", color: "#B45309", fontWeight: 700 }}>✨ Explain</button>
                  <button type="button" className={styles.selectionAction} onClick={() => setNoteComposerOpen(value => !value)}>Add note</button>
                  <button type="button" className={styles.selectionAction} onClick={clearOrRemoveSelection}>Remove</button>
                  {noteComposerOpen && <div className={styles.notePopover}>
                    <textarea autoFocus value={noteInput} onChange={event => setNoteInput(event.target.value)} placeholder="What do you want to remember?" />
                    <button type="button" className="btn btn-primary btn-sm" onClick={handleSaveAnnotation} disabled={saving || !noteInput.trim()}>{saving ? "Saving…" : "Save note"}</button>
                  </div>}
+               </div>
+             )}
+
+             {aiModalOpen && (
+               <div style={{
+                 position: "fixed",
+                 inset: 0,
+                 zIndex: 1200,
+                 background: "rgba(28, 25, 23, 0.45)",
+                 display: "flex",
+                 alignItems: "center",
+                 justifyContent: "center",
+                 padding: "1rem",
+               }} onClick={() => setAiModalOpen(false)}>
+                 <div style={{
+                   background: "#FFFBF0",
+                   border: "1px solid rgba(180, 83, 9, 0.25)",
+                   borderRadius: "16px",
+                   maxWidth: "520px",
+                   width: "100%",
+                   maxHeight: "80vh",
+                   overflowY: "auto",
+                   padding: "1.25rem",
+                   boxShadow: "0 20px 50px rgba(0,0,0,0.22)",
+                   color: "#1C1917",
+                 }} onClick={(e) => e.stopPropagation()}>
+                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.75rem", borderBottom: "1px solid rgba(180, 83, 9, 0.15)", paddingBottom: "0.5rem" }}>
+                     <strong style={{ fontSize: "1rem", color: "#B45309" }}>✨ AI Reading Assistant</strong>
+                     <button type="button" onClick={() => setAiModalOpen(false)} style={{ background: "none", border: "none", fontSize: "1.1rem", cursor: "pointer", color: "#78716C" }}>✕</button>
+                   </div>
+                   <div style={{ fontSize: "0.85rem", fontStyle: "italic", background: "rgba(217, 119, 6, 0.08)", padding: "0.6rem 0.75rem", borderRadius: "8px", marginBottom: "0.85rem", color: "#44403C" }}>
+                     &ldquo;{aiSelectedText.length > 180 ? aiSelectedText.slice(0, 180) + "…" : aiSelectedText}&rdquo;
+                   </div>
+                   {aiLoading && <p style={{ fontSize: "0.9rem", color: "#78716C" }}>Thinking… ✨</p>}
+                   {aiError && <p style={{ fontSize: "0.9rem", color: "#DC2626" }}>{aiError}</p>}
+                   {aiResult && (
+                     <div style={{ fontSize: "0.92rem", lineHeight: 1.65, whiteSpace: "pre-wrap" }}>
+                       {aiResult}
+                     </div>
+                   )}
+                 </div>
                </div>
              )}
 
