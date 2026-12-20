@@ -366,3 +366,14 @@
     background-position: 200% center;
   }
 }
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.75rem !important;
+  }
+
+  .card {
+    min-width: 0;
+  }
+}
